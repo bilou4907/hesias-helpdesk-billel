@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<p><a href="/tickets">← Retour à la liste</a></p>
+
+<article class="card">
+  <div class="ticket-head">
+    <h1>#<%= ticket.id %> · <%= ticket.title %></h1>
+    <span id="ticket-status" class="badge status-<%= ticket.status %>"><%= labels.status[ticket.status] %></span>
+  </div>
+
+  <dl class="meta">
+    <div><dt>Priorité</dt><dd><span class="badge priority-<%= ticket.priority %>"><%= labels.priority[ticket.priority] %></span></dd></div>
+    <div><dt>Auteur</dt><dd><%= ticket.author.email %></dd></div>
+    <div><dt>Technicien</dt><dd id="ticket-assignee"><%= ticket.assignee ? ticket.assignee.email : 'Non assigné' %></dd></div>
+    <div><dt>Créé le</dt><dd><%= formatDate(ticket.createdAt) %></dd></div>
+    <div><dt>Mis à jour</dt><dd id="ticket-updated"><%= formatDate(ticket.updatedAt) %></dd></div>
+  </dl>
+
+  <h2>Description</h2>
+  <%# La balise "égal" d'EJS échappe le HTML : un texte contenant une balise script s'affiche tel quel, sans être exécuté (protection XSS) %>
+  <p class="description"><%= ticket.description %></p>
+
+  <div id="ticket-actions" class="actions">
+    <%- include('../partials/ticket-actions') %>
+  </div>
+</article>
+
+<section class="card">
+  <h2>Commentaires (<span id="comment-count"><%= ticket.comments.length %></span>)</h2>
+
+  <ol id="comments" class="comments">
+    <% for (const comment of ticket.comments) { %>
+      <li id="comment-<%= comment.id %>" class="comment">
+        <div class="comment-meta">
+          <strong><%= comment.author.email %></strong>
+          <span class="badge role-<%= comment.author.role %>"><%= labels.role[comment.author.role] %></span>
+          <span class="muted"><%= formatDate(comment.createdAt) %></span>
+        </div>
+        <p><%= comment.content %></p>
+      </li>
+    <% } %>
+  </ol>
+  <p id="no-comments" class="empty" <%= ticket.comments.length > 0 ? 'hidden' : '' %>>Pas encore de commentaire.</p>
+
+  <% if (actions.canComment) { %>
+    <form id="comment-form" method="post" action="/tickets/<%= ticket.id %>/comments" class="form">
+      <label for="content">Ajouter un commentaire</label>
+      <textarea id="content" name="content" rows="3" required maxlength="2000"></textarea>
+      <button type="submit" class="btn btn-primary">Commenter</button>
+    </form>
+  <% } else if (ticket.status === 'FERME') { %>
+    <p class="muted">Ticket fermé : les commentaires sont désactivés.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

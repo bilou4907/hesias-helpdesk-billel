@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= locals.title ? `${title} · ` : '' %>Hesias Helpdesk</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<%# data-* : informations lues par le JavaScript du navigateur (public/js/realtime.js) %>
+<body data-page="<%= locals.page || '' %>"
+  <% if (locals.user) { %>data-user-id="<%= user.id %>" data-user-role="<%= user.role %>"<% } %>
+  <% if (locals.ticket) { %>data-ticket-id="<%= ticket.id %>" data-ticket-author-id="<%= ticket.authorId %>"<% } %>>
+<header class="topbar">
+  <a class="brand" href="/">Hesias <span>Helpdesk</span></a>
+  <% if (locals.user) { %>
+    <nav class="nav">
+      <a href="/tickets">Tickets</a>
+      <a href="/tickets/new">Nouveau ticket</a>
+      <% if (user.role === 'ADMIN') { %><a href="/admin/users">Comptes</a><% } %>
+    </nav>
+    <div class="who">
+      <span class="who-email"><%= user.email %></span>
+      <span class="badge role-<%= user.role %>"><%= labels.role[user.role] %></span>
+      <form method="post" action="/logout">
+        <button type="submit" class="btn btn-ghost btn-small">Déconnexion</button>
+      </form>
+    </div>
+  <% } %>
+</header>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<main class="container">

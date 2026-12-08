@@ -1,0 +1,16 @@
+# Dépendances
+node_modules/
+
+# Secrets : seul .env.example est versionné
+.env
+
+# Base SQLite locale (recréée par les migrations + le seed)
+*.db
+*.db-journal
+
+# Client Prisma généré (recréé par "prisma generate" à l'installation)
+src/generated/
+
+# Divers
+.DS_Store
+*.log

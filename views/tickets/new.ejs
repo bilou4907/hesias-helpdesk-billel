@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<section class="card narrow">
+  <h1>Ouvrir un ticket</h1>
+  <p class="muted">Décrivez le problème : un technicien le prendra en charge.</p>
+
+  <%- include('../partials/errors') %>
+
+  <form method="post" action="/tickets" class="form">
+    <label for="title">Titre</label>
+    <input id="title" name="title" required minlength="3" maxlength="120"
+           placeholder="Ex : le Wi-Fi coupe en salle Saint-Nectaire"
+           value="<%= locals.values?.title ?? '' %>">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="6" required minlength="10" maxlength="5000"
+              placeholder="Que se passe-t-il ? Depuis quand ? Où ?"><%= locals.values?.description ?? '' %></textarea>
+
+    <label for="priority">Priorité</label>
+    <% const selectedPriority = locals.values?.priority ?? 'NORMALE'; %>
+    <select id="priority" name="priority">
+      <% for (const [value, label] of Object.entries(labels.priority)) { %>
+        <option value="<%= value %>" <%= value === selectedPriority ? 'selected' : '' %>><%= label %></option>
+      <% } %>
+    </select>
+
+    <button type="submit" class="btn btn-primary">Envoyer le ticket</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

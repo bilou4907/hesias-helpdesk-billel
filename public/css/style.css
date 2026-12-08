@@ -1,0 +1,174 @@
+/* Hesias Helpdesk : feuille de style unique */
+
+:root {
+  --teal: #0f6b6e;
+  --teal-dark: #0b5254;
+  --teal-light: #e3f1f1;
+  --orange: #e8890c;
+  --text: #1f2a2e;
+  --muted: #64747a;
+  --border: #d9e2e4;
+  --bg: #f4f7f8;
+  --white: #ffffff;
+  --danger: #b42318;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+a { color: var(--teal); }
+h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.15rem; margin: 1.5rem 0 0.75rem; }
+[hidden] { display: none !important; }
+
+/* Barre du haut */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--teal);
+  color: var(--white);
+  flex-wrap: wrap;
+}
+.brand { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.brand span { color: #ffd08a; }
+.nav { display: flex; gap: 1rem; }
+.nav a { color: var(--white); text-decoration: none; opacity: 0.9; }
+.nav a:hover { opacity: 1; text-decoration: underline; }
+.who { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; }
+.who form { margin: 0; }
+.who-email { font-size: 0.9rem; }
+
+.container { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem; }
+
+/* Cartes */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.card.narrow { max-width: 480px; margin: 2rem auto; }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); text-align: center; padding: 1.5rem; margin: 0; }
+.error-code { font-size: 3rem; font-weight: 800; color: var(--orange); margin: 0; }
+
+/* Formulaires */
+.form { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; }
+.form label { font-weight: 600; margin-top: 0.6rem; }
+input, textarea, select {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+}
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+.form .btn { margin-top: 1rem; align-self: flex-start; }
+.inline-form { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+
+/* Boutons */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--teal); }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-danger { color: var(--danger); border-color: #f1c4bf; }
+.btn-danger:hover { background: #fdecea; border-color: var(--danger); }
+.btn-ghost { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.5); }
+.btn-ghost:hover { border-color: var(--white); }
+.btn-small { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
+
+/* Alertes */
+.alert { border-radius: 8px; padding: 0.75rem 1rem; margin: 1rem 0; }
+.alert ul { margin: 0; padding-left: 1.2rem; }
+.alert-error { background: #fdecea; border: 1px solid #f1c4bf; color: var(--danger); }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eef2f3;
+  color: var(--text);
+}
+.status-OUVERT { background: #e0edff; color: #1d4ed8; }
+.status-EN_COURS { background: #fff1db; color: #9a5b00; }
+.status-RESOLU { background: #dcf5e6; color: #146c3a; }
+.status-FERME { background: #eceff1; color: #546067; }
+.priority-HAUTE { background: #fde3e1; color: var(--danger); }
+.priority-NORMALE { background: #eef2f3; color: #37474f; }
+.priority-BASSE { background: #f3f6f7; color: var(--muted); }
+.role-USER { background: #eef2f3; color: #37474f; }
+.role-TECH { background: var(--teal-light); color: var(--teal-dark); }
+.role-ADMIN { background: #ffe9c7; color: #8a4b00; }
+.topbar .badge { background: rgba(255, 255, 255, 0.2); color: var(--white); }
+
+/* Listes et tableaux */
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.filters { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.filters .muted { font-size: 0.85rem; }
+.table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.65rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: #f9fbfb; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafcfc; }
+
+/* Page d'un ticket */
+.ticket-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.meta dt { font-size: 0.8rem; color: var(--muted); }
+.meta dd { margin: 0; font-weight: 500; }
+.description { white-space: pre-wrap; background: #f9fbfb; border-radius: 8px; padding: 1rem; margin: 0; }
+.actions { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.actions-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.actions-row form { margin: 0; }
+
+.comments { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.comment { border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; }
+.comment p { margin: 0.4rem 0 0; white-space: pre-wrap; }
+.comment-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.9rem; }
+
+/* Temps réel : notifications et surlignage */
+.toasts { position: fixed; bottom: 1rem; right: 1rem; display: flex; flex-direction: column; gap: 0.5rem; z-index: 10; }
+.toast {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  max-width: 360px;
+  background: var(--text);
+  color: var(--white);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  animation: slide-in 0.25s ease-out;
+}
+.toast a { color: #ffd08a; font-weight: 600; white-space: nowrap; }
+.row-flash, .comment-new { animation: flash 2s ease-out; }
+
+@keyframes flash { from { background: #fff4d6; } to { background: transparent; } }
+@keyframes slide-in { from { transform: translateX(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 700px) {
+  .who { margin-left: 0; }
+  .page-head { flex-direction: column; align-items: flex-start; }
+}
