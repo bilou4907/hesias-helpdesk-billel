@@ -1,9 +1,5 @@
-<%- include('partials/header') %>
-
-<section class="card narrow">
-  <p class="error-code"><%= status %></p>
-  <h1><%= message %></h1>
-  <p><a href="/tickets" data-back>← Retour</a> · <a href="/">Accueil</a></p>
-</section>
-
-<%- include('partials/footer') %>
+<%- include('header') %>
+<h1>Erreur <%= status %></h1>
+<p class="error"><%= message %></p>
+<p><a href="javascript:history.back()">Retour</a></p>
+<%- include('footer') %>

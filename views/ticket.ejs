@@ -1,0 +1,53 @@
+<%- include('header') %>
+<h1>Ticket n°<%= ticket.id %> : <%= ticket.title %></h1>
+
+<p>
+  Statut : <b id="status"><%= ticket.status %></b>
+  | Priorité : <%= ticket.priority %>
+  | Auteur : <%= ticket.author.email %>
+  | Technicien : <span id="assignee"><%= ticket.assignee ? ticket.assignee.email : '-' %></span>
+</p>
+<p>Créé le <%= ticket.createdAt.toLocaleString('fr-FR') %>, modifié le <%= ticket.updatedAt.toLocaleString('fr-FR') %></p>
+<p style="white-space: pre-wrap; border: 1px solid #ccc; padding: 8px"><%= ticket.description %></p>
+
+<%# Les boutons s'affichent selon le rôle, mais le serveur revérifie tout dans tickets.js %>
+<% if (user.role !== 'USER' && ticket.status !== 'FERME') { %>
+  <%# "Prendre" : si le ticket n'est pas déjà à moi, et qu'il est libre (ou que je suis admin) %>
+  <% if ((ticket.status === 'OUVERT' || ticket.status === 'EN_COURS') && ticket.assigneeId !== user.id
+        && (!ticket.assigneeId || user.role === 'ADMIN')) { %>
+    <form method="post" action="/tickets/<%= ticket.id %>/take" style="display: inline">
+      <button>Prendre le ticket</button>
+    </form>
+  <% } %>
+  <form method="post" action="/tickets/<%= ticket.id %>/status" style="display: inline">
+    <select name="status">
+      <% for (const s of ['EN_COURS', 'RESOLU', 'FERME']) { %><option><%= s %></option><% } %>
+    </select>
+    <button>Changer le statut</button>
+  </form>
+<% } %>
+
+<% if (ticket.status === 'RESOLU' && ticket.authorId === user.id) { %>
+  <form method="post" action="/tickets/<%= ticket.id %>/status">
+    <input type="hidden" name="status" value="OUVERT">
+    <button>Rouvrir le ticket</button>
+  </form>
+<% } %>
+
+<h2>Commentaires</h2>
+<!-- data-ticket-id : client.js sait sur quel ticket on est pour ajouter les commentaires en direct -->
+<ul id="comments" data-ticket-id="<%= ticket.id %>">
+  <% for (const c of ticket.comments) { %>
+    <li><b><%= c.author.email %></b> (<%= c.createdAt.toLocaleString('fr-FR') %>) : <%= c.content %></li>
+  <% } %>
+</ul>
+
+<% if (ticket.status === 'FERME') { %>
+  <p>Ce ticket est fermé : on ne peut plus le commenter.</p>
+<% } else { %>
+  <form method="post" action="/tickets/<%= ticket.id %>/comments">
+    <textarea name="content" rows="3" cols="60" required></textarea><br>
+    <button>Envoyer</button>
+  </form>
+<% } %>
+<%- include('footer') %>

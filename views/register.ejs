@@ -1,0 +1,8 @@
+<%- include('header') %>
+<h1>Inscription</h1>
+<form method="post" action="/register">
+  <p>Email : <input type="email" name="email" required></p>
+  <p>Mot de passe (8 caractères minimum) : <input type="password" name="password" minlength="8" required></p>
+  <button>Créer mon compte</button>
+</form>
+<%- include('footer') %>

@@ -1,0 +1,39 @@
+<%- include('header') %>
+<h1><%= user.role === 'USER' ? 'Mes tickets' : 'Tous les tickets' %></h1>
+
+<form method="get" action="/tickets">
+  Statut :
+  <select name="status">
+    <option value="">Tous</option>
+    <% for (const s of ['OUVERT', 'EN_COURS', 'RESOLU', 'FERME']) { %>
+      <option <%= s === status ? 'selected' : '' %>><%= s %></option>
+    <% } %>
+  </select>
+  <button>Filtrer</button>
+</form>
+<br>
+
+<table>
+  <thead>
+    <tr>
+      <th>N°</th><th>Titre</th><th>Priorité</th><th>Statut</th>
+      <th>Auteur</th><th>Technicien</th><th>Commentaires</th>
+    </tr>
+  </thead>
+  <!-- id="tickets" : client.js ajoute ici les nouveaux tickets en direct -->
+  <tbody id="tickets">
+    <% for (const t of tickets) { %>
+      <tr id="ticket-<%= t.id %>">
+        <td><%= t.id %></td>
+        <td><a href="/tickets/<%= t.id %>"><%= t.title %></a></td>
+        <td><%= t.priority %></td>
+        <td class="status"><%= t.status %></td>
+        <td><%= t.author.email %></td>
+        <td class="assignee"><%= t.assignee ? t.assignee.email : '-' %></td>
+        <td class="count"><%= t._count.comments %></td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+<% if (tickets.length === 0) { %><p>Aucun ticket.</p><% } %>
+<%- include('footer') %>

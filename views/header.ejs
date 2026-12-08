@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Hesias Helpdesk</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 20px auto; padding: 0 10px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+    .error { color: red; }
+    #notif { display: none; background: #fff3c4; padding: 8px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <b>Hesias Helpdesk</b>
+    <% if (user) { %>
+      | <a href="/tickets">Tickets</a>
+      | <a href="/tickets/new">Nouveau ticket</a>
+      <% if (user.role === 'ADMIN') { %>| <a href="/admin">Admin</a><% } %>
+      | <%= user.email %> (<%= user.role %>)
+      <form method="post" action="/logout" style="display: inline"><button>Déconnexion</button></form>
+    <% } else { %>
+      | <a href="/login">Connexion</a>
+      | <a href="/register">Inscription</a>
+    <% } %>
+  </nav>
+  <div id="notif"></div>
+  <hr>

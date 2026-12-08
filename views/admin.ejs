@@ -1,0 +1,32 @@
+<%- include('header') %>
+<h1>Gestion des comptes</h1>
+<table>
+  <thead>
+    <tr><th>N°</th><th>Email</th><th>Créé le</th><th>Rôle</th><th>Suppression</th></tr>
+  </thead>
+  <tbody>
+    <% for (const u of users) { %>
+      <tr>
+        <td><%= u.id %></td>
+        <td><%= u.email %></td>
+        <td><%= u.createdAt.toLocaleDateString('fr-FR') %></td>
+        <td>
+          <form method="post" action="/admin/users/<%= u.id %>/role">
+            <select name="role">
+              <% for (const r of ['USER', 'TECH', 'ADMIN']) { %>
+                <option <%= r === u.role ? 'selected' : '' %>><%= r %></option>
+              <% } %>
+            </select>
+            <button>Modifier</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" action="/admin/users/<%= u.id %>/delete" onsubmit="return confirm('Supprimer ce compte ?')">
+            <button>Supprimer</button>
+          </form>
+        </td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+<%- include('footer') %>

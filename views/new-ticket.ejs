@@ -1,0 +1,16 @@
+<%- include('header') %>
+<h1>Nouveau ticket</h1>
+<form method="post" action="/tickets">
+  <p>Titre :<br><input name="title" size="50" minlength="3" maxlength="100" required></p>
+  <p>Description :<br><textarea name="description" rows="5" cols="60" minlength="5" required></textarea></p>
+  <p>
+    Priorité :
+    <select name="priority">
+      <option>BASSE</option>
+      <option selected>NORMALE</option>
+      <option>HAUTE</option>
+    </select>
+  </p>
+  <button>Ouvrir le ticket</button>
+</form>
+<%- include('footer') %>

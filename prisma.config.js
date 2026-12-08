@@ -1,5 +1,4 @@
-// Configuration de la CLI Prisma (migrate, seed, studio...).
-// Depuis Prisma 7, l'URL de la base et la commande de seed sont déclarées ici.
+// Configuration de Prisma 7 : où est le schéma, les migrations, le seed et la base
 import 'dotenv/config';
 import { defineConfig, env } from 'prisma/config';
 
