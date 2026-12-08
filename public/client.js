@@ -2,11 +2,21 @@
 // io() se connecte au serveur : le cookie avec le JWT est envoyé tout seul, le serveur le vérifie.
 const socket = io();
 
-// Affiche un message dans le bandeau jaune en haut de la page
+// Le minuteur qui cache le bandeau (null tant qu'aucun message n'est affiché)
+let notifTimer = null;
+
+// Affiche un message dans le bandeau jaune en haut de la page.
+// Le bandeau disparaît tout seul 6 secondes après le dernier message.
 function showNotif(text) {
   const notif = document.getElementById('notif');
   notif.textContent = text;
   notif.style.display = 'block';
+
+  // Si un message est déjà affiché, on annule son minuteur : on repart à 6 secondes
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => {
+    notif.style.display = 'none';
+  }, 6000);
 }
 
 // 1) Un nouveau ticket est créé (reçu seulement par les techniciens et admins)
