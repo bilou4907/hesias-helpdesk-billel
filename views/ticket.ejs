@@ -2,7 +2,7 @@
 <h1>Ticket n°<%= ticket.id %> : <%= ticket.title %></h1>
 
 <p>
-  Statut : <b id="status"><%= ticket.status %></b>
+  Statut : <b id="status" class="statut-<%= ticket.status %>"><%= ticket.status %></b>
   | Priorité : <%= ticket.priority %>
   | Auteur : <%= ticket.author.email %>
   | Technicien : <span id="assignee"><%= ticket.assignee ? ticket.assignee.email : '-' %></span>

@@ -27,7 +27,7 @@
         <td><%= t.id %></td>
         <td><a href="/tickets/<%= t.id %>"><%= t.title %></a></td>
         <td><%= t.priority %></td>
-        <td class="status"><%= t.status %></td>
+        <td class="status statut-<%= t.status %>"><%= t.status %></td>
         <td><%= t.author.email %></td>
         <td class="assignee"><%= t.assignee ? t.assignee.email : '-' %></td>
         <td class="count"><%= t._count.comments %></td>

@@ -19,6 +19,14 @@ function showNotif(text) {
   }, 6000);
 }
 
+// Écrit le statut dans un élément et change sa couleur de fond (classes statut-XXX dans header.ejs).
+// classList garde les autres classes, comme "status" dont on se sert plus bas.
+function showStatus(element, status) {
+  element.textContent = status;
+  element.classList.remove('statut-OUVERT', 'statut-EN_COURS', 'statut-RESOLU', 'statut-FERME');
+  element.classList.add(`statut-${status}`);
+}
+
 // 1) Un nouveau ticket est créé (reçu seulement par les techniciens et admins)
 socket.on('ticket:new', (ticket) => {
   showNotif(`Nouveau ticket n°${ticket.id} : ${ticket.title}`);
@@ -39,7 +47,7 @@ socket.on('ticket:new', (ticket) => {
   tr.children[1].firstChild.textContent = ticket.title;
   tr.children[1].firstChild.href = `/tickets/${ticket.id}`;
   tr.children[2].textContent = ticket.priority;
-  tr.children[3].textContent = ticket.status;
+  showStatus(tr.children[3], ticket.status);
   tr.children[4].textContent = ticket.author.email;
   tbody.prepend(tr); // en haut de la liste : il n'est assigné à personne
 });
@@ -52,14 +60,14 @@ socket.on('ticket:updated', (ticket) => {
   // Sur la page de la liste : on met à jour la ligne
   const row = document.getElementById(`ticket-${ticket.id}`);
   if (row) {
-    row.querySelector('.status').textContent = ticket.status;
+    showStatus(row.querySelector('.status'), ticket.status);
     row.querySelector('.assignee').textContent = assignee;
   }
 
   // Sur la page du ticket : on met à jour le statut et le technicien
   const comments = document.getElementById('comments');
   if (comments && Number(comments.dataset.ticketId) === ticket.id) {
-    document.getElementById('status').textContent = ticket.status;
+    showStatus(document.getElementById('status'), ticket.status);
     document.getElementById('assignee').textContent = assignee;
   }
 });
