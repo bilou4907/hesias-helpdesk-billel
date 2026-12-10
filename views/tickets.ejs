@@ -17,7 +17,7 @@
   <thead>
     <tr>
       <th>N°</th><th>Titre</th><th>Priorité</th><th>Statut</th>
-      <th>Auteur</th><th>Technicien</th><th>Commentaires</th>
+      <th>Auteur</th><th>Technicien</th><th>Commentaires</th><th>Créé le</th>
     </tr>
   </thead>
   <!-- id="tickets" : client.js ajoute ici les nouveaux tickets en direct -->
@@ -31,6 +31,7 @@
         <td><%= t.author.email %></td>
         <td class="assignee"><%= t.assignee ? t.assignee.email : '-' %></td>
         <td class="count"><%= t._count.comments %></td>
+        <td><%= t.createdAt.toLocaleDateString('fr-FR') %></td>
       </tr>
     <% } %>
   </tbody>

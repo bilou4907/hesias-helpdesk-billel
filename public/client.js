@@ -42,13 +42,15 @@ socket.on('ticket:new', (ticket) => {
   const tr = document.createElement('tr');
   tr.id = `ticket-${ticket.id}`;
   tr.innerHTML =
-    '<td></td><td><a></a></td><td></td><td class="status"></td><td></td><td class="assignee">-</td><td class="count">0</td>';
+    '<td></td><td><a></a></td><td></td><td class="status"></td><td></td><td class="assignee">-</td><td class="count">0</td><td></td>';
   tr.children[0].textContent = ticket.id;
   tr.children[1].firstChild.textContent = ticket.title;
   tr.children[1].firstChild.href = `/tickets/${ticket.id}`;
   tr.children[2].textContent = ticket.priority;
   showStatus(tr.children[3], ticket.status);
   tr.children[4].textContent = ticket.author.email;
+  // La date arrive en texte (le message est envoyé en JSON) : on la retransforme en Date
+  tr.children[7].textContent = new Date(ticket.createdAt).toLocaleDateString('fr-FR');
   tbody.prepend(tr); // en haut de la liste : il n'est assigné à personne
 });
 
