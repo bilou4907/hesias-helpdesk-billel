@@ -24,15 +24,16 @@ router.get('/register', (req, res) => res.render('register'));
 router.post('/register', loginLimiter, async (req, res) => {
   const data = schemas.registerSchema.parse(req.body);
   await users.register(data);
-  res.redirect('/login');
+  res.redirect('/login?inscrit=1'); // ?inscrit=1 : la page de connexion affichera un message de confirmation
 });
 
-router.get('/login', (req, res) => res.render('login', { error: null }));
+// inscrit vaut true si on arrive juste après une inscription réussie
+router.get('/login', (req, res) => res.render('login', { error: null, inscrit: req.query.inscrit === '1' }));
 
 router.post('/login', loginLimiter, async (req, res) => {
   const data = schemas.loginSchema.parse(req.body);
   const token = await users.login(data);
-  if (!token) return res.status(401).render('login', { error: 'Email ou mot de passe incorrect' });
+  if (!token) return res.status(401).render('login', { error: 'Email ou mot de passe incorrect', inscrit: false });
 
   res.cookie('token', token, cookieOptions);
   res.redirect('/tickets');
