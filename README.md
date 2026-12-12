@@ -104,3 +104,15 @@ Les erreurs sont toujours en JSON : `{ "error": "message" }`.
 - **Rate-limit** sur `/login` et `/register` : 10 essais par 15 minutes.
 - En cas d'erreur imprévue, le client reçoit seulement « Erreur serveur », sans détail.
 - `.env`, la base et `node_modules` ne sont pas dans le dépôt (`.gitignore`).
+
+## Dépannage
+
+**Node.js trop ancien.** `node -v` doit afficher `v24` ou plus. Sinon, installer Node.js 24, supprimer le dossier `node_modules`, puis relancer `npm install`.
+
+**Au démarrage : « JWT_SECRET manquant dans le fichier .env ».** Le serveur s'arrête tout de suite : le fichier `.env` n'existe pas ou la ligne `JWT_SECRET=` est vide. Refaire les étapes 2 et 3 de « Lancer le projet », et lancer les commandes depuis le dossier du projet (là où se trouve `.env`).
+
+**Port 3000 déjà utilisé (erreur `EADDRINUSE`).** Un autre programme occupe le port, souvent un serveur oublié dans un autre terminal. Changer la ligne `PORT=` dans `.env` (par exemple `PORT=3001`), redémarrer le serveur, puis ouvrir http://localhost:3001.
+
+**Remettre les données de démo à zéro.** Lancer `npx prisma db seed`. Le seed vide d'abord la base, puis la remplit : les comptes et tickets créés à la main sont donc effacés.
+
+**Message « Trop de tentatives, réessayez dans 15 minutes. »** Le rate-limit bloque après 10 essais en 15 minutes, `/login` et `/register` comptés ensemble. Attendre 15 minutes, ou redémarrer le serveur (`Ctrl + C` puis `npm run dev`) : le compteur est gardé en mémoire, il repart donc à zéro.
